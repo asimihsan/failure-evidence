@@ -1,0 +1,5 @@
+error: `skip` keeps operand `attempted` off the wire, so a reader receives a classification where a diagnosis existed. An evidence payload's fields are its operands, and all of them are serialized. If this field is not an operand, move it off the payload rather than hiding it.
+  --> tests/ui/fail_skipped_operand_in_enum_variant.rs:22:17
+   |
+22 |         #[serde(skip)]
+   |                 ^^^^

@@ -1,0 +1,5 @@
+error: this variant has several fields, so which one is the evidence is a guess. Mark the operand-bearing one `#[evidence(payload)]`, and any field that is background for a reader rather than a cause `#[evidence(context)]`
+  --> tests/ui/fail_ambiguous_evidence_field.rs:28:5
+   |
+28 |     NoRoute { found: Found, attempts: u8 },
+   |     ^^^^^^^

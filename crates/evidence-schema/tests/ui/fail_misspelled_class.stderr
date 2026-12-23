@@ -1,0 +1,15 @@
+error[E0599]: no variant, associated function, or constant named `BudgetExaustion` found for enum `Class` in the current scope
+  --> tests/ui/fail_misspelled_class.rs:27:24
+   |
+11 | enum Class {
+   | ---------- variant, associated function, or constant `BudgetExaustion` not found for this enum
+...
+25 | #[evidence(class_type = Class, namespace = "demo.repair")]
+26 | enum Failure {
+27 |     #[evidence(class = BudgetExaustion)]
+   |                        ^^^^^^^^^^^^^^^ variant, associated function, or constant not found in `Class`
+   |
+help: there is a variant with a similar name
+   |
+27 |     #[evidence(class = BudgetExhaustion)]
+   |                                +

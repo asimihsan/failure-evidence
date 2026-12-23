@@ -1,0 +1,23 @@
+error[E0277]: `String` cannot be the evidence of a failure
+  --> tests/ui/fail_string_is_not_evidence.rs:24:17
+   |
+24 | #[derive(Debug, FailureCause)]
+   |                 ^^^^^^^^^^^^ this variant's payload is not evidence
+...
+28 |     NoRoute(String),
+   |             ------ required by a bound introduced by this call
+   |
+   = help: the trait `evidence_schema::Evidence` is not implemented for `String`
+   = note: evidence must be a type whose fields name the operands a reader needs. free text is not evidence: a `String` (or an alias for one) says what happened in prose that no reader can act on programmatically.
+   = note: give the payload a struct or enum deriving `Evidence` whose fields are typed operands -- an enum's obligation covers every field of every variant -- and put any prose in an `#[evidence(context)]` field.
+   = help: the following other types implement trait `evidence_schema::Evidence`:
+             &T
+             Arc<T>
+             Box<T>
+             Found
+             Rc<T>
+note: required by a bound in `evidence_schema::__private::assert_evidence`
+  --> src/lib.rs
+   |
+   |     pub const fn assert_evidence<T: Evidence + ?Sized>(_value: &T) {}
+   |                                     ^^^^^^^^ required by this bound in `assert_evidence`

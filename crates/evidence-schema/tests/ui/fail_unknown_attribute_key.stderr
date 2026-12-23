@@ -1,0 +1,13 @@
+error: Unknown field: `clas`. Did you mean `class`?
+  --> tests/ui/fail_unknown_attribute_key.rs:27:16
+   |
+27 |     #[evidence(clas = GeometricInfeasibility)]
+   |                ^^^^
+
+error: Missing field `class`
+  --> tests/ui/fail_unknown_attribute_key.rs:24:17
+   |
+24 | #[derive(Debug, FailureCause)]
+   |                 ^^^^^^^^^^^^
+   |
+   = note: this error originates in the derive macro `FailureCause` (in Nightly builds, run with -Z macro-backtrace for more info)

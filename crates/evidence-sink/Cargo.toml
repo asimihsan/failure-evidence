@@ -1,0 +1,21 @@
+[package]
+name = "evidence-sink"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "The recorded form of a failure: identity and operands, with no place to put a hand-written string"
+
+[dependencies]
+evidence-schema = { path = "../evidence-schema", features = ["alloc"] }
+serde = { workspace = true, features = ["std", "derive"] }
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+evidence-schema = { path = "../evidence-schema", features = ["alloc", "derive"] }
+serde_json.workspace = true
+static_assertions.workspace = true
+
+[lints]
+workspace = true

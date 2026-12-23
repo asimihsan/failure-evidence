@@ -1,0 +1,5 @@
+error: duplicate diagnostic code "demo.repair.no-route": already produced by `NoRoute`. Two variants sharing a code cannot be told apart on the wire
+  --> tests/ui/fail_duplicate_code.rs:30:5
+   |
+30 |     RouteMissing(Found),
+   |     ^^^^^^^^^^^^

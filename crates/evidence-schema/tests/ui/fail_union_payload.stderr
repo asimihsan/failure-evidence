@@ -1,0 +1,5 @@
+error: a union cannot be an evidence payload: its fields overlap in one allocation, so which operand a reader receives is not determined by the type. Use a struct for a product of operands, or an enum for a sum of them
+  --> tests/ui/fail_union_payload.rs:18:1
+   |
+18 | union Overlapping {
+   | ^^^^^

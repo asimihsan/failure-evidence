@@ -1,0 +1,5 @@
+error: Unexpected type `path`
+  --> tests/ui/fail_class_must_be_an_ident.rs:27:24
+   |
+27 |     #[evidence(class = Other::BudgetExhaustion)]
+   |                        ^^^^^

@@ -1,0 +1,5 @@
+error: `no_operands` and `legacy_no_operands` are mutually exclusive: a variant is either permanently operand-free with a reason, or untriaged debt with a task
+  --> tests/ui/fail_both_exemptions.rs:30:35
+   |
+30 |         legacy_no_operands(task = "task-12345678")
+   |                                   ^^^^^^^^^^^^^^^

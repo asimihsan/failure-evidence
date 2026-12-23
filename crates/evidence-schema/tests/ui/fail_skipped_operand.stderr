@@ -1,0 +1,17 @@
+error: `skip` keeps operand `attempted` off the wire, so a reader receives a classification where a diagnosis existed. An evidence payload's fields are its operands, and all of them are serialized. If this field is not an operand, move it off the payload rather than hiding it.
+  --> tests/ui/fail_skipped_operand.rs:24:13
+   |
+24 |     #[serde(skip)]
+   |             ^^^^
+
+error: `skip_serializing` keeps operand `evaluated` off the wire, so a reader receives a classification where a diagnosis existed. An evidence payload's fields are its operands, and all of them are serialized. If this field is not an operand, move it off the payload rather than hiding it.
+  --> tests/ui/fail_skipped_operand.rs:26:13
+   |
+26 |     #[serde(skip_serializing)]
+   |             ^^^^^^^^^^^^^^^^
+
+error: `skip_serializing_if` keeps operand `causes` off the wire, so a reader receives a classification where a diagnosis existed. An evidence payload's fields are its operands, and all of them are serialized. If this field is not an operand, move it off the payload rather than hiding it.
+  --> tests/ui/fail_skipped_operand.rs:28:35
+   |
+28 |     #[serde(skip_serializing_if = "Vec::is_empty")]
+   |                                   ^^^^^^^^^^^^^^^

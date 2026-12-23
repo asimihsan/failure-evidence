@@ -1,0 +1,45 @@
+# Copyright 2026 Asim Ihsan
+#
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+# If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# SPDX-License-Identifier: MPL-2.0
+
+[package]
+description = "Typed failure causes whose operands cannot be silently omitted."
+name = "evidence-schema"
+
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[features]
+default = ["alloc", "derive"]
+# `Vec<T>: Operand` moved with the trait, so the contract crate's `alloc` feature
+# must follow this one or that impl silently disappears from a consumer's view.
+alloc = ["dep:serde", "evidence-operand/alloc"]
+derive = ["dep:evidence-derive"]
+
+[dependencies]
+evidence-derive = { workspace = true, optional = true }
+evidence-operand.workspace = true
+# Symbols and their table are wire types: a slot is meaningless without the
+# table, so both must serialize together.
+# `rc` so `Arc<SymbolTable>` can Deserialize: `NamedSymbol` holds its table behind
+# an Arc to stay pointer-sized, and a type that cannot be read back is not evidence.
+serde = { workspace = true, optional = true, features = ["alloc", "derive", "rc"] }
+
+[dev-dependencies]
+# The presentation-licensing laws quantify over generated witness multisets:
+# permutation invariance and count invariance are statements about a space, and
+# an example test would document one point of it.
+proptest.workspace = true
+# The `serde` attribute is what the payload guard reads, so the UI fixtures
+# need it to state both the refusal and its negative control.
+serde = { workspace = true, features = ["derive", "std", "rc"] }
+serde_json.workspace = true
+trybuild.workspace = true
+
+[lints]
+workspace = true

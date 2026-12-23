@@ -1,0 +1,5 @@
+error: `task` must be a task reference like `task-12345678`, not "TODO later"
+  --> tests/ui/fail_malformed_task_reference.rs:27:68
+   |
+27 |     #[evidence(class = BudgetExhaustion, legacy_no_operands(task = "TODO later"))]
+   |                                                                    ^^^^^^^^^^^^

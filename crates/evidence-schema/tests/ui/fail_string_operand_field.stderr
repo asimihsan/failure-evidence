@@ -1,0 +1,92 @@
+error[E0277]: the trait bound `String: Operand` is not satisfied
+  --> tests/ui/fail_string_operand_field.rs:20:14
+   |
+20 |     subject: String,
+   |              ^^^^^^ the trait `Operand` is not implemented for `String`
+   |
+   = help: the following other types implement trait `Operand`:
+             Arc<T>
+             Box<T>
+             Digest
+             NamedSymbol
+             Option<T>
+             Rc<T>
+             SubjectId
+             Symbol
+           and $N others
+note: required by a bound in `_::assert_operand`
+  --> tests/ui/fail_string_operand_field.rs:17:17
+   |
+17 | #[derive(Debug, Evidence)]
+   |                 ^^^^^^^^ required by this bound in `assert_operand`
+   = note: this error originates in the derive macro `Evidence` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `String: Operand` is not satisfied
+  --> tests/ui/fail_string_operand_field.rs:21:13
+   |
+21 |     causes: Vec<String>,
+   |             ^^^^^^^^^^^ the trait `Operand` is not implemented for `String`
+   |
+   = help: the following other types implement trait `Operand`:
+             Arc<T>
+             Box<T>
+             Digest
+             NamedSymbol
+             Option<T>
+             Rc<T>
+             SubjectId
+             Symbol
+           and $N others
+   = note: required for `Vec<String>` to implement `Operand`
+note: required by a bound in `_::assert_operand`
+  --> tests/ui/fail_string_operand_field.rs:17:17
+   |
+17 | #[derive(Debug, Evidence)]
+   |                 ^^^^^^^^ required by this bound in `assert_operand`
+   = note: this error originates in the derive macro `Evidence` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `String: Operand` is not satisfied
+  --> tests/ui/fail_string_operand_field.rs:30:18
+   |
+30 | struct SubjectId(String);
+   |                  ^^^^^^ the trait `Operand` is not implemented for `String`
+   |
+   = help: the following other types implement trait `Operand`:
+             Arc<T>
+             Box<T>
+             Digest
+             NamedSymbol
+             Option<T>
+             Rc<T>
+             SubjectId
+             Symbol
+           and $N others
+note: required by a bound in `_::assert_operand`
+  --> tests/ui/fail_string_operand_field.rs:29:17
+   |
+29 | #[derive(Debug, Evidence, Operand)]
+   |                 ^^^^^^^^ required by this bound in `assert_operand`
+   = note: this error originates in the derive macro `Evidence` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `String: Operand` is not satisfied
+  --> tests/ui/fail_string_operand_field.rs:34:11
+   |
+34 |     node: NodeId,
+   |           ^^^^^^ the trait `Operand` is not implemented for `String`
+   |
+   = help: the following other types implement trait `Operand`:
+             Arc<T>
+             Box<T>
+             Digest
+             NamedSymbol
+             Option<T>
+             Rc<T>
+             SubjectId
+             Symbol
+           and $N others
+note: required by a bound in `_::assert_operand`
+  --> tests/ui/fail_string_operand_field.rs:32:17
+   |
+32 | #[derive(Debug, Evidence)]
+   |                 ^^^^^^^^ required by this bound in `assert_operand`
+   = note: this error originates in the derive macro `Evidence` (in Nightly builds, run with -Z macro-backtrace for more info)

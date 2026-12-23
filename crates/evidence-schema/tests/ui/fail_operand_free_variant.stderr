@@ -1,0 +1,5 @@
+error: operand-free failure: a reader cannot act on this without reproducing it. Carry the operands that made it fire, or justify the absence with `no_operands(reason = "..")` for a permanent marker, or `legacy_no_operands(task = "task-########")` for untriaged debt
+  --> tests/ui/fail_operand_free_variant.rs:28:5
+   |
+28 |     BudgetExceeded,
+   |     ^^^^^^^^^^^^^^
