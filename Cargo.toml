@@ -16,7 +16,7 @@ repository = "https://github.com/asimihsan/failure-evidence"
 version = "0.1.0"
 
 [workspace.dependencies]
-darling = "0.23"
+darling = "0.24"
 evidence-derive = { path = "crates/evidence-derive", version = "0.1.0" }
 evidence-operand = { path = "crates/evidence-operand", version = "0.1.0", default-features = false }
 evidence-syntax = { path = "crates/evidence-syntax", version = "0.1.0" }
@@ -26,7 +26,7 @@ serde_json = "1.0.150"
 thiserror = "2"
 proc-macro2 = "1"
 quote = "1"
-syn = { version = "2", features = ["full", "extra-traits"] }
+syn = { version = "3", features = ["full", "extra-traits"] }
 trybuild = "1"
 static_assertions = "1"
 proptest = "1"
