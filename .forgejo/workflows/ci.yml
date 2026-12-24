@@ -1,0 +1,65 @@
+name: Rust CI
+
+on:
+  push:
+    branches: [main, validation/clean-main-ci]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: [self-hosted, linux, arm64, ec2-spot, docker]
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [checks, profile]
+    env:
+      MISE_NO_HOOKS: "1"
+      P05_CI_REPOSITORY_ID: ${{ github.event.repository.id }}
+    steps:
+      - uses: https://github.com/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: checkout
+        with:
+          persist-credentials: false
+      - name: Verify checkout and select pinned Rust
+        run: |
+          set -euo pipefail
+          unset GITHUB_TOKEN FORGEJO_TOKEN GITEA_TOKEN
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          pinned=$(sed -n 's/^channel = "\([^"]*\)"$/\1/p' rust-toolchain.toml)
+          [[ "$pinned" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          cargo_bin="$(mise x "rust@$pinned" -- rustup which cargo)"
+          test -x "$cargo_bin"
+          printf '%s\n' "${cargo_bin%/*}" >> "$GITHUB_PATH"
+      - name: Fetch locked dependencies
+        id: fetch
+        run: env -u GITHUB_TOKEN -u FORGEJO_TOKEN -u GITEA_TOKEN cargo fetch --locked
+      - name: Check reduced and full feature configurations
+        if: matrix.lane == 'checks'
+        env:
+          PROPTEST_CASES: "1024"
+          PROPTEST_RNG_SEED: "20261106"
+          CARGO_NET_OFFLINE: "true"
+        run: |
+          set -euo pipefail
+          unset GITHUB_TOKEN FORGEJO_TOKEN GITEA_TOKEN
+          cargo check --locked -p evidence-operand -p evidence-schema -p evidence-stream --no-default-features
+          cargo test --locked --workspace --all-features
+          git diff --exit-code HEAD -- Cargo.lock
+      - name: Measure the synthetic workload
+        if: always() && matrix.lane == 'profile' && steps.checkout.outcome == 'success'
+        id: profile
+        timeout-minutes: 25
+        env:
+          P05_PREPARATION_STATUS: ${{ steps.fetch.outcome }}
+        run: env -u GITHUB_TOKEN -u FORGEJO_TOKEN -u GITEA_TOKEN bash profile-ci/run.sh
+      - name: Upload the exact attempt receipt
+        if: always() && matrix.lane == 'profile' && steps.profile.outputs.receipt_path != ''
+        uses: actions/upload-artifact@v3
+        with:
+          name: p05-failure-evidence-common-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.profile.outputs.receipt_path }}
+          if-no-files-found: error
+          retention-days: 14

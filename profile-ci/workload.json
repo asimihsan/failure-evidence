@@ -1,0 +1,11 @@
+{
+  "binary_name": "p05_typed_round_trip",
+  "functions": {
+    "p05_typed_round_trip::round_trip": "typed-diagnostic-round-trip",
+    "p05_typed_round_trip::main": "workload-entry"
+  },
+  "required_label": "typed-diagnostic-round-trip",
+  "stdout_sha256": "fed6b66b77205ea86d5f62223b5e38e57922b282cb0f7c95975d9e714cf61ba7",
+  "work_units": 2048,
+  "workload_id": "typed-round-trip-v1"
+}
